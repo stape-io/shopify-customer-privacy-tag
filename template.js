@@ -23,7 +23,7 @@ const customerPrivacyApi = copyFromWindow('Shopify.customerPrivacy');
 if (getType(customerPrivacyApi) !== 'object') {
   callInWindow(
     'Shopify.loadFeatures',
-    [{ name: 'consent-tracking-api', version: '0.1' }],
+    [{ name: 'consent-tracking-api', version: '1.0' }],
     (error) => {
       if (error) {
         log({
@@ -79,7 +79,18 @@ function setTrackingConsent(consent) {
     Consent: consent
   });
 
-  callInWindow('Shopify.customerPrivacy.setTrackingConsent', consent, () => {
+  callInWindow('Shopify.customerPrivacy.setTrackingConsent', consent, (result) => {
+    if (getType(result) === 'object' && result.error) {
+      log({
+        Name: 'ShopifyCustomerPrivacyAPI',
+        Type: 'Message',
+        Message: 'Consent could not be set.',
+        Error: result.error
+      });
+
+      return data.gtmOnFailure();
+    }
+
     log({
       Name: 'ShopifyConsentAPI',
       Type: 'Message',
@@ -115,6 +126,13 @@ function updateConsent(data) {
       : isManualConsentGranted(data.manualPreferencesConsent);
   }
 
+  const saleOfDataConsent = isGCM ? data.gcmSaleOfDataConsent : data.manualSaleOfDataConsent;
+  if (isValueSet(saleOfDataConsent)) {
+    updatedConsent.sale_of_data = isGCM
+      ? isConsentGranted(saleOfDataConsent)
+      : isManualConsentGranted(saleOfDataConsent);
+  }
+
   addMetaFields(data, updatedConsent);
   addCustomStoreFrontData(data, updatedConsent);
 
@@ -127,6 +145,10 @@ function updateConsent(data) {
 
 function isManualConsentGranted(value) {
   return [true, 'true', 'granted'].indexOf(value) !== -1;
+}
+
+function isValueSet(value) {
+  return value !== undefined && value !== null && value !== '';
 }
 
 function log(dataToLog) {
