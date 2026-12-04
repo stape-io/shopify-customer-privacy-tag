@@ -91,7 +91,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies to understand how customers interact with the site.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003eAnalytics Consent\u003c/i\u003e for Shopify Consent API.",
+        "help": "Allows or blocks the collection of analytics about how customers interact with the store.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003eAnalytics Consent\u003c/i\u003e for Shopify Customer Privacy API. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "defaultValue": "analytics_storage",
         "notSetText": "(not set)"
       },
@@ -131,7 +131,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies to provide ads and marketing communications based on customer interests.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003eMarketing Consent\u003c/i\u003e for Shopify Consent API.",
+        "help": "Allows or blocks marketing, attribution and targeted advertising based on customer interests.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003eMarketing Consent\u003c/i\u003e for Shopify Customer Privacy API. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "defaultValue": "ad_storage",
         "notSetText": "(not set)"
       },
@@ -171,8 +171,47 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies that remember customer preferences, such as country or language, to personalize visits to the website.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003ePreferences / Functional Consent\u003c/i\u003e for Shopify Consent API.",
+        "help": "Allows or blocks remembering customer preferences, such as language, currency or size, to personalize visits to the store.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003ePreferences / Functional Consent\u003c/i\u003e for Shopify Customer Privacy API. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "defaultValue": "personalization_storage",
+        "notSetText": "(not set)"
+      },
+      {
+        "type": "SELECT",
+        "name": "gcmSaleOfDataConsent",
+        "displayName": "Sale of Data Consent",
+        "macrosInSelect": true,
+        "selectItems": [
+          {
+            "value": "analytics_storage",
+            "displayValue": "analytics_storage"
+          },
+          {
+            "value": "ad_storage",
+            "displayValue": "ad_storage"
+          },
+          {
+            "value": "ad_user_data",
+            "displayValue": "ad_user_data"
+          },
+          {
+            "value": "ad_personalization",
+            "displayValue": "ad_personalization"
+          },
+          {
+            "value": "functionality_storage",
+            "displayValue": "functionality_storage"
+          },
+          {
+            "value": "personalization_storage",
+            "displayValue": "personalization_storage"
+          },
+          {
+            "value": "security_storage",
+            "displayValue": "security_storage"
+          }
+        ],
+        "simpleValueType": true,
+        "help": "Allows or blocks the sale or sharing of customer data with third parties, usually for behavioral advertising. Shopify enforces it independently of the other consent purposes.\n\u003cbr/\u003e\u003cbr/\u003e\nSpecify the Google Consent Mode type that should be mapped to the \u003ci\u003eSale of Data Consent\u003c/i\u003e for Shopify Customer Privacy API. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it.\n\u003cbr/\u003e\u003cbr/\u003e\nShopify recommends setting it only from an opt-out flow started by the customer (e.g. a \"Do not sell or share my personal information\" link), not from a banner shown on page load. The Global Privacy Control (GPC) signal is honored automatically in opt-out regions and cannot be overridden.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "notSetText": "(not set)"
       }
     ],
@@ -204,7 +243,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies to understand how customers interact with the site.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Everything else will be considered \"denied\".",
+        "help": "Allows or blocks the collection of analytics about how customers interact with the store.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it. Everything else will be considered \"denied\".\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "notSetText": "(not set)"
       },
       {
@@ -223,7 +262,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies to provide ads and marketing communications based on customer interests.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Everything else will be considered \"denied\".",
+        "help": "Allows or blocks marketing, attribution and targeted advertising based on customer interests.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it. Everything else will be considered \"denied\".\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "notSetText": "(not set)"
       },
       {
@@ -242,7 +281,26 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "simpleValueType": true,
-        "help": "Cookies that remember customer preferences, such as country or language, to personalize visits to the website.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Everything else will be considered \"denied\".",
+        "help": "Allows or blocks remembering customer preferences, such as language, currency or size, to personalize visits to the store.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Leave it \u003ci\u003e(not set)\u003c/i\u003e to not send it. Everything else will be considered \"denied\".\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
+        "notSetText": "(not set)"
+      },
+      {
+        "type": "SELECT",
+        "name": "manualSaleOfDataConsent",
+        "displayName": "Sale of Data Consent",
+        "macrosInSelect": true,
+        "selectItems": [
+          {
+            "value": "granted",
+            "displayValue": "granted"
+          },
+          {
+            "value": "denied",
+            "displayValue": "denied"
+          }
+        ],
+        "simpleValueType": true,
+        "help": "Allows or blocks the sale or sharing of customer data with third parties, usually for behavioral advertising. Shopify enforces it independently of the other consent purposes.\n\u003cbr/\u003e\u003cbr/\u003e\nUse \u003ci\u003e\"granted\"\u003c/i\u003e, \u003ci\u003e\"true\"\u003c/i\u003e or \u003ci\u003etrue\u003c/i\u003e as value (case-sensitive) for \"granted\" status. Leave it \u003ci\u003e(not set)\u003c/i\u003e, or use a variable that returns an empty value, \u003ci\u003eundefined\u003c/i\u003e or \u003ci\u003enull\u003c/i\u003e, to not send it. Everything else will be considered \"denied\".\n\u003cbr/\u003e\u003cbr/\u003e\nShopify recommends setting it only from an opt-out flow started by the customer (e.g. a \"Do not sell or share my personal information\" link), not from a banner shown on page load. The Global Privacy Control (GPC) signal is honored automatically in opt-out regions and cannot be overridden.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy\"\u003eLearn more\u003c/a\u003e.",
         "notSetText": "(not set)"
       }
     ],
@@ -264,6 +322,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "SIMPLE_TABLE",
         "name": "metaFieldsList",
         "displayName": "Metafields",
+        "newRowButtonText": "Add field",
         "simpleTableColumns": [
           {
             "defaultValue": "",
@@ -300,7 +359,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Checkout Root Domain",
         "simpleValueType": true,
         "valueHint": "checkout.example.shop",
-        "help": "If you have a custom storefront, specify the Checkout Root Domain. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#installation-on-a-custom-storefront\"\u003eLearn more\u003c/a\u003e."
+        "help": "If you have a custom storefront, specify the Checkout Root Domain. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#custom-storefronts\"\u003eLearn more\u003c/a\u003e."
       },
       {
         "type": "TEXT",
@@ -308,14 +367,14 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Storefront Root Domain",
         "simpleValueType": true,
         "valueHint": "example.shop",
-        "help": "If you have a custom storefront, specify the Storefront Root Domain. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#installation-on-a-custom-storefront\"\u003eLearn more\u003c/a\u003e."
+        "help": "If you have a custom storefront, specify the Storefront Root Domain. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#custom-storefronts\"\u003eLearn more\u003c/a\u003e."
       },
       {
         "type": "TEXT",
         "name": "storefrontAccessToken",
         "displayName": "Storefront API Access Token",
         "simpleValueType": true,
-        "help": "If you have a custom storefront, specify the Storefront API Access Token. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#installation-on-a-custom-storefront\"\u003eLearn more\u003c/a\u003e."
+        "help": "If you have a custom storefront, specify the Storefront API Access Token. Otherwise, leave it blank.\n\u003cbr/\u003e\n\u003ca href\u003d\"https://shopify.dev/docs/api/customer-privacy#custom-storefronts\"\u003eLearn more\u003c/a\u003e."
       }
     ]
   },
@@ -377,7 +436,7 @@ const customerPrivacyApi = copyFromWindow('Shopify.customerPrivacy');
 if (getType(customerPrivacyApi) !== 'object') {
   callInWindow(
     'Shopify.loadFeatures',
-    [{ name: 'consent-tracking-api', version: '0.1' }],
+    [{ name: 'consent-tracking-api', version: '1.0' }],
     (error) => {
       if (error) {
         log({
@@ -433,7 +492,18 @@ function setTrackingConsent(consent) {
     Consent: consent
   });
 
-  callInWindow('Shopify.customerPrivacy.setTrackingConsent', consent, () => {
+  callInWindow('Shopify.customerPrivacy.setTrackingConsent', consent, (result) => {
+    if (getType(result) === 'object' && result.error) {
+      log({
+        Name: 'ShopifyCustomerPrivacyAPI',
+        Type: 'Message',
+        Message: 'Consent could not be set.',
+        Error: result.error
+      });
+
+      return data.gtmOnFailure();
+    }
+
     log({
       Name: 'ShopifyConsentAPI',
       Type: 'Message',
@@ -469,6 +539,13 @@ function updateConsent(data) {
       : isManualConsentGranted(data.manualPreferencesConsent);
   }
 
+  const saleOfDataConsent = isGCM ? data.gcmSaleOfDataConsent : data.manualSaleOfDataConsent;
+  if (isValueSet(saleOfDataConsent)) {
+    updatedConsent.sale_of_data = isGCM
+      ? isConsentGranted(saleOfDataConsent)
+      : isManualConsentGranted(saleOfDataConsent);
+  }
+
   addMetaFields(data, updatedConsent);
   addCustomStoreFrontData(data, updatedConsent);
 
@@ -481,6 +558,10 @@ function updateConsent(data) {
 
 function isManualConsentGranted(value) {
   return [true, 'true', 'granted'].indexOf(value) !== -1;
+}
+
+function isValueSet(value) {
+  return value !== undefined && value !== null && value !== '';
 }
 
 function log(dataToLog) {
@@ -999,7 +1080,7 @@ scenarios:
     \ () => {\n  const key = arguments[0];\n  \n  if (key === 'Shopify.loadFeatures')\
     \ {\n    const featureToBeLoaded = arguments[1];\n    const callback = arguments[2];\n\
     \    assertThat(featureToBeLoaded).isEqualTo([{ name: 'consent-tracking-api',\
-    \ version: '0.1' }]);\n    assertThat(callback).isFunction();\n    const error\
+    \ version: '1.0' }]);\n    assertThat(callback).isFunction();\n    const error\
     \ = false;\n    callback(error);\n    return;\n  } else if (key === 'Shopify.customerPrivacy.setTrackingConsent')\
     \ {\n    const consent = arguments[1];\n    const callback = arguments[2];\n \
     \   callback();\n    return;\n  }\n});\n\nrunCode(mockData);\n\nassertApi('gtmOnFailure').wasNotCalled();\n\
@@ -1100,6 +1181,100 @@ scenarios:
     \  });\n  \n  runCode(copyMockData);\n\n  assertApi('logToConsole').wasNotCalled();\n\
     \  assertApi('gtmOnSuccess').wasCalled();\n  assertApi('gtmOnFailure').wasNotCalled();\n\
     });"
+- name: '[Sale of Data] Is sent when set, mapped from the GCM or Manual source'
+  code: |-
+    mock('isConsentGranted', (consentType) => consentType === 'ad_user_data');
+
+    let setTrackingConsentCalls = 0;
+    const scenarios = [
+      { source: 'gcm', value: 'ad_user_data', expected: true },
+      { source: 'gcm', value: 'ad_storage', expected: false },
+      { source: 'manual', value: 'granted', expected: true },
+      { source: 'manual', value: 'true', expected: true },
+      { source: 'manual', value: true, expected: true },
+      { source: 'manual', value: 'denied', expected: false },
+      { source: 'manual', value: false, expected: false }
+    ];
+
+    scenarios.forEach((scenario) => {
+      const copyMockData = JSON.parse(JSON.stringify(setAllMockDataByAuthMethod(scenario.source)));
+      copyMockData[scenario.source + 'SaleOfDataConsent'] = scenario.value;
+
+      mock('callInWindow', (key, consent, callback) => {
+        if (key === 'Shopify.customerPrivacy.setTrackingConsent') {
+          setTrackingConsentCalls++;
+          assertThat(consent.sale_of_data).isEqualTo(scenario.expected);
+          callback();
+        }
+      });
+
+      runCode(copyMockData);
+    });
+
+    assertThat(setTrackingConsentCalls).isEqualTo(scenarios.length);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[Sale of Data] Is not sent when not set or empty, keeping the other purposes'
+  code: |-
+    let setTrackingConsentCalls = 0;
+    const scenarios = [
+      { source: 'gcm', remove: true },
+      { source: 'gcm', value: undefined },
+      { source: 'gcm', value: null },
+      { source: 'gcm', value: '' },
+      { source: 'manual', remove: true },
+      { source: 'manual', value: undefined },
+      { source: 'manual', value: null },
+      { source: 'manual', value: '' }
+    ];
+
+    scenarios.forEach((scenario) => {
+      const copyMockData = JSON.parse(JSON.stringify(setAllMockDataByAuthMethod(scenario.source)));
+      const fieldName = scenario.source + 'SaleOfDataConsent';
+      if (scenario.remove) Object.delete(copyMockData, fieldName);
+      else copyMockData[fieldName] = scenario.value;
+
+      mock('callInWindow', (key, consent, callback) => {
+        if (key === 'Shopify.customerPrivacy.setTrackingConsent') {
+          setTrackingConsentCalls++;
+          assertThat(consent.hasOwnProperty('sale_of_data')).isFalse();
+          assertThat(consent.analytics).isBoolean();
+          assertThat(consent.marketing).isBoolean();
+          assertThat(consent.preferences).isBoolean();
+          callback();
+        }
+      });
+
+      runCode(copyMockData);
+    });
+
+    assertThat(setTrackingConsentCalls).isEqualTo(scenarios.length);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[Set Consent] Calls the failure handler when Shopify returns an error'
+  code: |-
+    mock('callInWindow', (key, consent, callback) => {
+      if (key === 'Shopify.customerPrivacy.setTrackingConsent') {
+        callback({ error: 'Error while setting storefront API consent' });
+      }
+    });
+
+    runCode(setAllMockDataByAuthMethod('manual'));
+
+    assertApi('gtmOnSuccess').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+- name: '[Set Consent] Calls the success handler when Shopify returns null'
+  code: |-
+    mock('callInWindow', (key, consent, callback) => {
+      if (key === 'Shopify.customerPrivacy.setTrackingConsent') {
+        callback(null);
+      }
+    });
+
+    runCode(setAllMockDataByAuthMethod('manual'));
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
 setup: "const JSON = require('JSON');\nconst Object = require('Object');\n\nconst\
   \ mergeObj = (target, source) => {\n  for (const key in source) {\n    if (source.hasOwnProperty(key))\
   \ target[key] = source[key];\n  }\n  return target;\n};\n\nconst mockData = {};\n\
@@ -1128,6 +1303,13 @@ setup: "const JSON = require('JSON');\nconst Object = require('Object');\n\ncons
 
 
 ___NOTES___
+
+2026-12-04 - Change Notes:
+  - Load the Shopify Customer Privacy API version 1.0 instead of 0.1 when it is not already on the page
+  - Add an optional Sale of Data Consent field to both the Google Consent Mode and Manual sources, sent to Shopify as sale_of_data; when left unset or empty it is not sent, so existing tags behave as before
+  - Improve the UI texts: the consent field help texts now share one structure (what the purpose controls, how to set it, that (not set) does not send it, a Shopify docs link), the Custom Storefront help links point to Shopify's Custom storefronts section, and the Metafields button reads "Add field"
+  - Call the failure handler when Shopify's setTrackingConsent callback returns an error, instead of always reporting success
+  - Add unit tests for the Sale of Data mapping and Shopify errors, and update the API load test to expect version 1.0
 
 2026-10-09 - Change Notes:
   - Update the template thumbnail image
