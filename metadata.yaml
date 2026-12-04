@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://github.com/stape-io/shopify-customer-privacy-tag'
 versions:
+  - sha: a2c3b0b1a714a889e8bd63027948db6ef2b09071
+    changeNotes: Customer Privacy API 1.0, Sale of Data consent and error handling.
   - sha: c44d03685257ffe734ee4237f3d54475c2a1dc52
     changeNotes: Thumbnail update and code cleanup.
   - sha: 7e4a3c64d8c27ae6021afb459e0bef43b6f31abd
